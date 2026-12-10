@@ -6,7 +6,11 @@ import { doc, getDoc } from "firebase/firestore";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Calendar, User, Tag, Loader2, Share2 } from "lucide-react";
-import ReactMarkdown from "react-markdown";
+import dynamic from "next/dynamic";
+
+const ReactMarkdown = dynamic(() => import("react-markdown"), {
+    loading: () => <div className="h-40" aria-hidden="true" />,
+});
 import Navbar from "@/components/layout/Navbar";
 
 interface BlogPost {

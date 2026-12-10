@@ -1,5 +1,3 @@
-"use client";
-
 import { CheckCircle2, AlertTriangle, TrendingUp, ShieldCheck, HelpCircle } from "lucide-react";
 
 // ... imports ...

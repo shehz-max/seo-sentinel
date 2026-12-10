@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Shield, ShieldAlert, ShieldCheck, Activity, Link as LinkIcon, Bot, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
+import dynamic from "next/dynamic";
+
+const MetricDonut = dynamic(() => import("./MetricDonut"), {
+    ssr: false,
+    loading: () => <div className="h-24 w-full" />,
+});
 
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -122,41 +127,17 @@ export default function ResultClient({ domain }: { domain: string }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-12">
                 {/* DA Card */}
                 <MetricCard title="Domain Authority" value={data.metrics.da} label="Broad Strength">
-                    <div className="h-24 w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <Pie data={daData} dataKey="value" innerRadius={18} outerRadius={30} startAngle={180} endAngle={0}>
-                                    {daData.map((entry, index) => <Cell key={index} fill={COLORS.da[index]} />)}
-                                </Pie>
-                            </PieChart>
-                        </ResponsiveContainer>
-                    </div>
+                    <MetricDonut data={daData} colors={COLORS.da} />
                 </MetricCard>
 
                 {/* Spams Score Card */}
                 <MetricCard title="Spams Score" value={`${data.metrics.spamScore}%`} label="Risk Level" color={data.metrics.spamScore > 30 ? "text-red-500" : "text-green-500"}>
-                    <div className="h-24 w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <Pie data={spamData} dataKey="value" innerRadius={18} outerRadius={30} startAngle={180} endAngle={0}>
-                                    {spamData.map((entry, index) => <Cell key={index} fill={COLORS.spam[index]} />)}
-                                </Pie>
-                            </PieChart>
-                        </ResponsiveContainer>
-                    </div>
+                    <MetricDonut data={spamData} colors={COLORS.spam} />
                 </MetricCard>
 
                 {/* Page Authority Card */}
                 <MetricCard title="Page Authority" value={data.metrics.pa} label="Page Strength" className="sm:col-span-2 lg:col-span-1">
-                    <div className="h-24 w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <Pie data={paData} dataKey="value" innerRadius={18} outerRadius={30} startAngle={180} endAngle={0}>
-                                    {paData.map((entry: any, index: any) => <Cell key={index} fill={COLORS.pa[index]} />)}
-                                </Pie>
-                            </PieChart>
-                        </ResponsiveContainer>
-                    </div>
+                    <MetricDonut data={paData} colors={COLORS.pa} />
                 </MetricCard>
             </div>
 
